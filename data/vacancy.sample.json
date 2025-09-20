@@ -1,0 +1,19 @@
+{
+    "id": "37f03148-abe1-41f9-bc7c-03dfb8145238",
+    "name": "Помощник руководителя",
+    "salary": "10000000",
+    "currency": "RUB",
+    "period": "month",
+    "requirements": "<p>Нашей дружной команде требуются супер-отважные ребята, желающие заработать.</p><p><em>Вот пример курсива</em></p><p><strong>Вот пример болда</strong></p><p><u>Даже андерлайн есть</u></p><p></p><p class=\"ql-align-center\">А еще выравнивание по середине</p><p>Слева</p><p class=\"ql-align-right\">Справа</p><p class=\"ql-align-justify\">И во всю ширинууууу экрана представляете, вот это да, ну ничего себе, конечно, вообще</p><p class=\"ql-align-justify\"></p><p class=\"ql-align-justify\">Есть перечисления числами</p><ol><li>один</li><li>два</li><li>три</li><li>четыре</li></ol><p class=\"ql-align-justify\"></p><p class=\"ql-align-justify\">А есть точечками</p><ul><li>один</li><li>два</li><li>три</li><li>четыре</li></ul><p class=\"ql-align-justify\"></p>",
+    "responsibilities": "<p>Нашей дружной команде требуются супер-отважные ребята, желающие заработать.</p><p><em>Вот пример курсива</em></p><p><strong>Вот пример болда</strong></p><p><u>Даже андерлайн есть</u></p><p></p><p class=\"ql-align-center\">А еще выравнивание по середине</p><p>Слева</p><p class=\"ql-align-right\">Справа</p><p class=\"ql-align-justify\">И во всю ширинууууу экрана представляете, вот это да, ну ничего себе, конечно, вообще</p><p class=\"ql-align-justify\"></p><p class=\"ql-align-justify\">Есть перечисления числами</p><ol><li>один</li><li>два</li><li>три</li><li>четыре</li></ol><p class=\"ql-align-justify\"></p><p class=\"ql-align-justify\">А есть точечками</p><ul><li>один</li><li>два</li><li>три</li><li>четыре</li></ul><p></p>",
+    "workTerms": "<p>Нашей дружной команде требуются супер-отважные ребята, желающие заработать.</p><p><em>Вот пример курсива</em></p><p><strong>Вот пример болда</strong></p><p><u>Даже андерлайн есть</u></p><p></p><p class=\"ql-align-center\">А еще выравнивание по середине</p><p>Слева</p><p class=\"ql-align-right\">Справа</p><p class=\"ql-align-justify\">И во всю ширинууууу экрана представляете, вот это да, ну ничего себе, конечно, вообще</p><p class=\"ql-align-justify\"></p><p class=\"ql-align-justify\">Есть перечисления числами</p><ol><li>один</li><li>два</li><li>три</li><li>четыре</li></ol><p class=\"ql-align-justify\"></p><p class=\"ql-align-justify\">А есть точечками</p><ul><li>один</li><li>два</li><li>три</li><li>четыре</li></ul><p></p>",
+    "hhVacancyId": null,
+    "createdAt": "2025-09-09T13:09:35.455Z",
+    "updatedAt": "2025-09-09T13:09:35.455Z",
+    "companyId": "39cb50bf-f4b0-4a9b-84fb-4bd8f244d539",
+    "company": {
+        "id": "39cb50bf-f4b0-4a9b-84fb-4bd8f244d539",
+        "name": "NGCode"
+    }
+}
+

@@ -1,0 +1,170 @@
+{
+  "info": {
+    "name": "Document Assistant API",
+    "description": "API collection for Document Assistant evaluation service",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "api_key",
+      "value": "test_api_key",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Evaluate - Sync (200)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"analyze\",\n  \"payload\": {\n    \"document_type\": \"resume\",\n    \"content\": \"John Doe, Software Engineer with 5 years experience in Python and FastAPI\",\n    \"requirements\": [\"Python\", \"FastAPI\", \"PostgreSQL\"]\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/evaluate",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "evaluate"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Evaluate - Async with Callback (202)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"fill\",\n  \"payload\": {\n    \"document_type\": \"contract\",\n    \"template\": \"Employment Agreement\",\n    \"missing_fields\": [\"salary\", \"start_date\", \"benefits\"]\n  },\n  \"callback_url\": \"https://webhook.site/your-unique-url\",\n  \"callback_token\": \"your_callback_secret\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/evaluate",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "evaluate"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Evaluate - Simulate Mode",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"simulate\",\n  \"payload\": {\n    \"scenario\": \"document_analysis\",\n    \"input_data\": {\n      \"text\": \"Sample document content for analysis\",\n      \"metadata\": {\n        \"author\": \"Test User\",\n        \"date\": \"2024-01-01\"\n      }\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/evaluate",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "evaluate"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Evaluate - Error (Invalid Mode)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"invalid_mode\",\n  \"payload\": {\n    \"test\": \"data\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/evaluate",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "evaluate"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Evaluate - Error (No Auth)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"mode\": \"analyze\",\n  \"payload\": {\n    \"test\": \"data\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/v1/evaluate",
+          "host": ["{{base_url}}"],
+          "path": ["v1", "evaluate"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
+

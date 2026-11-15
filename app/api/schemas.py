@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Literal
 
 from pydantic import BaseModel, Field, ConfigDict
 
@@ -48,8 +48,29 @@ class EvaluationRequest(BaseModel):
     resume: Resume
 
 
+class Evidence(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    source: Literal["vacancy", "resume"]
+    quote: str = Field(min_length=1)
+    why_it_matters: str = Field(min_length=1)
+
+
+class ModelEvaluation(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    overall_score: int = Field(ge=0, le=100)
+    formal_match: int = Field(ge=0, le=100)
+    spirit_match: int = Field(ge=0, le=100)
+    summary: str = Field(min_length=1)
+    strengths: List[str]
+    gaps: List[str]
+    concerns: List[str]
+    evidence: List[Evidence] = Field(min_length=2)
+    recommendation: Literal["proceed", "maybe", "reject"]
+
+
 class EvaluationResponse(BaseModel):
-    score: int
+    score: int = Field(ge=0, le=100)
     explanation: str
+    analysis: ModelEvaluation
     vacancy_id: str
     resume_id: str

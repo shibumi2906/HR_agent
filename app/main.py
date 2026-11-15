@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from app.api.routers import evaluate, health, admin
+from app.api.routers import evaluate, health
 from app.config.settings import settings
 import logging
 import time
@@ -46,5 +46,4 @@ def create_app() -> FastAPI:
 
     app.include_router(health.router)
     app.include_router(evaluate.router, prefix="/v1")
-    app.include_router(admin.router)
     return app

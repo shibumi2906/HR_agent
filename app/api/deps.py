@@ -9,8 +9,8 @@ _rate_buckets: dict[str, deque] = {}
 def _now() -> float:
     return time()
 
-async def verify_token(authorization: str = Header(...)):
-    if not authorization.startswith("Bearer "):
+async def verify_token(authorization: str | None = Header(default=None)):
+    if not authorization or not authorization.startswith("Bearer ") or not authorization[7:].strip():
         raise HTTPException(status_code=401, detail="Unauthorized")
 
     # Rate limit per token

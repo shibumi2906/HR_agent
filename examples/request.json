@@ -1,0 +1,19 @@
+{
+  "vacancy": {
+    "id": "v1",
+    "title": "Backend Developer",
+    "description": "Python and FastAPI",
+    "skills": [
+      "Python",
+      "FastAPI"
+    ]
+  },
+  "resume": {
+    "id": "r1",
+    "title": "Python Developer",
+    "experience": "Built Python APIs",
+    "skills": [
+      "Python"
+    ]
+  }
+}
